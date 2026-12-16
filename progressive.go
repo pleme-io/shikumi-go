@@ -153,9 +153,9 @@ const (
 //
 //   - bare        = the zero-opinion floor (Bare value if set, else zero Root).
 //   - discovered  = bare + registered DiscoveryLayers (kanchi axes).
-//   - prescribed  = the Defaults value + `default:` struct-tag defaults (the
-//     opinionated first-launch config). This maps the existing single Defaults
-//     onto the prescribed_default tier; bare stays the zero floor.
+//   - prescribed  = the operator opinions of the Defaults value + `default:`
+//     struct-tag defaults (the opinionated first-launch config), as a delta
+//     over the floors below it; bare stays the zero floor.
 func (l *Loader[Root]) tierDict(ctx context.Context, phase tierPhase) (map[string]any, error) {
 	switch phase {
 	case tierBare:
@@ -186,37 +186,18 @@ func (l *Loader[Root]) bareDict() map[string]any {
 	return nestedDict(zero)
 }
 
-// prescribedDict is the opinionated default tier as a nested dict. Mirroring
-// the Rust convention that prescribed_default() is bare() + per-field overrides
-// (tiered.rs:88), it is bare overlaid with ONLY the Defaults value's non-zero
-// leaves (plus `default:` struct-tag defaults). This is the faithful mapping of
-// shikumi-go's single partial Defaults onto the prescribed tier: a field the
-// operator left at its Go zero does NOT clobber bare's floor (which would
-// falsely claim it for the Default tier). The delta is computed by diffing the
-// Defaults-with-tag-defaults dict against a pristine zero-Root-with-tag-defaults
-// dict — only leaves the operator actually set survive.
+// prescribedDict is the opinionated default tier as a nested dict: ONLY the
+// leaves the Defaults value or a `default:` struct tag set to a non-Go-zero
+// value (the delta against a plain zero Root). The bare floor is already laid
+// by the bare tier, so re-emitting it here would clobber every discovered leaf
+// that differs from bare and credit the floor to Default. A field left at its
+// Go zero in both Defaults and the tags is not an opinion and is not emitted.
 func (l *Loader[Root]) prescribedDict(ctx context.Context) (map[string]any, error) {
-	bare := l.bareDict()
 	if !l.hasDefaults && !l.applyTagDefaults {
-		// No opinions at all: prescribed == bare.
-		return bare, nil
+		return map[string]any{}, nil
 	}
-	prescribedFull := nestedDict(l.prescribedValue(ctx))
-	// The pristine baseline: a PLAIN zero Root (no tag defaults) as a nested
-	// dict. Diffing prescribedFull against it isolates every leaf the operator's
-	// Defaults value OR a `default:` tag set to a non-Go-zero value — those are
-	// the prescribed tier's real opinions. A field left at its Go zero in both
-	// Defaults and the tags is NOT an opinion and does not clobber bare's floor
-	// (which would falsely claim it for Default). Tag-defaults ARE opinions and
-	// survive (a tag default differs from the plain zero baseline).
 	var zero Root
-	baseline := nestedDict(zero)
-	delta := dictDelta(baseline, prescribedFull)
-	// Overlay the delta onto the bare floor: prescribed inherits bare, then the
-	// operator's per-field overrides land on top.
-	merged := cloneDict(bare)
-	deepMerge(merged, delta)
-	return merged, nil
+	return dictDelta(nestedDict(zero), nestedDict(l.prescribedValue(ctx))), nil
 }
 
 // dictDelta returns the leaves of over that DIFFER from base (recursing into

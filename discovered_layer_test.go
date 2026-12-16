@@ -150,3 +150,42 @@ func TestLoadWithoutDiscoveryLayersIsUnchanged(t *testing.T) {
 		t.Fatalf("baseline drift: %+v", a)
 	}
 }
+
+func TestResolveProgressiveKeepsDiscoveredLeaf(t *testing.T) {
+	res, err := For[discoCfg]("disco").
+		Defaults(discoCfg{Tenant: "operator"}).
+		Discovered(discoLayer(map[string]any{"zone": "detected", "tenant": "detected"})).
+		ResolveProgressive(context.Background())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if res.Get().Zone != "detected" || res.Get().Tenant != "operator" {
+		t.Fatalf("fold value wrong: %+v", res.Get())
+	}
+	if p, ok := res.Prov().ProvenanceOf("zone"); !ok || p.Tier != TierDiscovered {
+		t.Fatalf("zone want Discovered, got %v ok=%v", p, ok)
+	}
+	if p, ok := res.Prov().ProvenanceOf("tenant"); !ok || p.Tier != TierDefault {
+		t.Fatalf("tenant want Default, got %v ok=%v", p, ok)
+	}
+}
+
+func TestResolveProgressiveWithoutDiscoveryUnchanged(t *testing.T) {
+	res, err := For[discoCfg]("disco").
+		Defaults(discoCfg{Tenant: "operator"}).
+		ResolveProgressive(context.Background())
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := map[string]ConfigTierKind{
+		"tenant": TierDefault, "region": TierDefault, "port": TierBare, "zone": TierBare,
+	}
+	for key, tier := range want {
+		if p, ok := res.Prov().ProvenanceOf(key); !ok || p.Tier != tier {
+			t.Fatalf("%s want %v, got %v ok=%v", key, tier, p, ok)
+		}
+	}
+	if got := fmt.Sprintf("%+v", res.Get()); got != fmt.Sprintf("%+v", discoCfg{Tenant: "operator", Region: "us-east-1"}) {
+		t.Fatalf("value drift: %s", got)
+	}
+}
