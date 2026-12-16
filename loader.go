@@ -58,7 +58,8 @@ type Loader[Root any] struct {
 
 	// discoveryLayers register the discovered() tier for the progressive fold —
 	// one per kanchi axis-group. Absent → the Discovered tier == bare (mirror
-	// the Rust default discovered()=bare()). Not consulted by Load/runPipeline.
+	// the Rust default discovered()=bare()). The classic Load/runPipeline folds
+	// them too (discoveredLayer), below every operator-set value.
 	discoveryLayers []DiscoveryLayer
 
 	preLayers  []Layer // layers before env (e.g. flags)
@@ -137,8 +138,9 @@ func (l *Loader[Root]) Bare(b Root) *Loader[Root] {
 
 // Discovered registers the discovered-tier layers on the existing fluent
 // Loader — one per kanchi axis-group. Absent → the Discovered tier == bare
-// (mirror the Rust default discovered()=bare(), tiered.rs:350-352). Extends the
-// builder; does not touch Load/runPipeline/Store.
+// (mirror the Rust default discovered()=bare(), tiered.rs:350-352). Load,
+// LoadStore and Reload read them as the discovered stage of the classic
+// pipeline; with none registered that pipeline is unchanged.
 func (l *Loader[Root]) Discovered(layers ...DiscoveryLayer) *Loader[Root] {
 	l.discoveryLayers = append(l.discoveryLayers, layers...)
 	return l
@@ -244,6 +246,9 @@ func (l *Loader[Root]) pipeline(path string) []Layer {
 	var ls []Layer
 	if l.hasDefaults {
 		ls = append(ls, defaultsLayer{m: flattenDefaults(l.defaults)})
+	}
+	if len(l.discoveryLayers) > 0 {
+		ls = append(ls, discoveredLayer[Root]{loader: l})
 	}
 	ls = append(ls, l.preLayers...)
 	if l.envPrefix != "" {
