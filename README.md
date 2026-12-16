@@ -142,6 +142,7 @@ cfg,  _ := shikumi.For[Cfg]("app").EnvPrefix("APP_").
 | `schema` | invopop/jsonschema | emit `config.schema.json` for `--show-config` + IDE validation |
 | `flags` | knadh/koanf posflag + spf13/pflag | bind CLI flags through the same chain |
 | `akeyless` | *(carrier interface only)* | org-native secret backend seam for auth-go |
+| `presence` | *(stdlib only)* | passive model presence and feature gates (model-socket contract 1.2); `Loader.Discovered(presence.Layer(cfg))` exposes it under `presence` |
 
 The **core** stays light: only koanf, mapstructure, fsnotify, and
 go-envconfig (whose `default:` applier is reused, not reimplemented).

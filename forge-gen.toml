@@ -1,0 +1,4 @@
+[render.go-types]
+input = "conformance/model-socket/model-socket.schema.yaml"
+out = "presence/zz_generated.go"
+package = "presence"
