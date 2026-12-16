@@ -12,13 +12,28 @@
       url = "github:pleme-io/substrate";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    forge-gen.url = "github:pleme-io/forge-gen";
   };
 
-  outputs = inputs @ { self, nixpkgs, substrate, ... }:
-    (import substrate.goLibraryFlakeBuilder { inherit nixpkgs; }) {
-      name = "shikumi-go";
-      version = "0.1.0";
-      src = self;
-      vendorHash = "sha256-yOorElfDmQBILSt/1jsj6MVAuURda7frbf3CSMz726o=";
+  outputs = inputs @ { self, nixpkgs, substrate, forge-gen, ... }:
+    let
+      library = (import substrate.goLibraryFlakeBuilder { inherit nixpkgs; }) {
+        name = "shikumi-go";
+        version = "0.1.0";
+        src = self;
+        vendorHash = "sha256-yOorElfDmQBILSt/1jsj6MVAuURda7frbf3CSMz726o=";
+      };
+      systems = builtins.filter (system: forge-gen.packages ? ${system}) [ "aarch64-darwin" "x86_64-darwin" "x86_64-linux" "aarch64-linux" ];
+    in
+    library // {
+      checks = nixpkgs.lib.genAttrs systems (system: {
+        generated-fresh = nixpkgs.legacyPackages.${system}.runCommand "shikumi-go-generated-fresh"
+          { nativeBuildInputs = [ forge-gen.packages.${system}.default ]; }
+          ''
+            cd ${self}
+            forge-gen render --manifest forge-gen.toml --check
+            touch $out
+          '';
+      });
     };
 }
