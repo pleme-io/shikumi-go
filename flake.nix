@@ -12,12 +12,13 @@
       url = "github:pleme-io/substrate";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    flake-parts.url = "github:hercules-ci/flake-parts";
     forge-gen.url = "github:pleme-io/forge-gen";
   };
 
   outputs = inputs @ { self, nixpkgs, substrate, forge-gen, ... }:
     let
-      library = (import substrate.goLibraryFlakeBuilder { inherit nixpkgs; }) {
+      built = (import substrate.goLibraryFlakeBuilder { inherit nixpkgs; }) {
         name = "shikumi-go";
         version = "0.1.0";
         src = self;
@@ -25,8 +26,8 @@
       };
       systems = builtins.filter (system: forge-gen.packages ? ${system}) [ "aarch64-darwin" "x86_64-darwin" "x86_64-linux" "aarch64-linux" ];
     in
-    library // {
-      checks = nixpkgs.lib.genAttrs systems (system: {
+    built // {
+      checks = nixpkgs.lib.genAttrs systems (system: ((built.checks or { }).${system} or { }) // {
         generated-fresh = nixpkgs.legacyPackages.${system}.runCommand "shikumi-go-generated-fresh"
           { nativeBuildInputs = [ forge-gen.packages.${system}.default ]; }
           ''

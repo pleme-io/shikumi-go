@@ -30,4 +30,6 @@
   :stacks []
   :depends-on []
   :exposes [:go-module]
+  :vendor-hash "sha256-yOorElfDmQBILSt/1jsj6MVAuURda7frbf3CSMz726o="
+  :forge-gen-manifest "forge-gen.toml"
   :publish-to-git true)

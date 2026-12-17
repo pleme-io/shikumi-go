@@ -528,7 +528,7 @@
         "crate2nix_stable": "crate2nix_stable_4",
         "devshell": "devshell_10",
         "flake-compat": "flake-compat_16",
-        "flake-parts": "flake-parts_16",
+        "flake-parts": "flake-parts_17",
         "nix-test-runner": "nix-test-runner_10",
         "nixpkgs": [
           "substrate",
@@ -560,7 +560,7 @@
         "crate2nix_stable": "crate2nix_stable",
         "devshell": "devshell_2",
         "flake-compat": "flake-compat_2",
-        "flake-parts": "flake-parts_2",
+        "flake-parts": "flake-parts_3",
         "nix-test-runner": "nix-test-runner_2",
         "nixpkgs": [
           "forge-gen",
@@ -590,7 +590,7 @@
         "cachix": "cachix_4",
         "devshell": "devshell_3",
         "flake-compat": "flake-compat_5",
-        "flake-parts": "flake-parts_5",
+        "flake-parts": "flake-parts_6",
         "nix-test-runner": "nix-test-runner_3",
         "nixpkgs": "nixpkgs_8",
         "pre-commit-hooks": "pre-commit-hooks_3"
@@ -631,7 +631,7 @@
         "crate2nix_stable": "crate2nix_stable_2",
         "devshell": "devshell_5",
         "flake-compat": "flake-compat_7",
-        "flake-parts": "flake-parts_7",
+        "flake-parts": "flake-parts_8",
         "nix-test-runner": "nix-test-runner_5",
         "nixpkgs": [
           "forge-gen",
@@ -680,7 +680,7 @@
         "crate2nix_stable": "crate2nix_stable_3",
         "devshell": "devshell_7",
         "flake-compat": "flake-compat_11",
-        "flake-parts": "flake-parts_11",
+        "flake-parts": "flake-parts_12",
         "nix-test-runner": "nix-test-runner_7",
         "nixpkgs": [
           "substrate",
@@ -709,7 +709,7 @@
         "cachix": "cachix_11",
         "devshell": "devshell_8",
         "flake-compat": "flake-compat_14",
-        "flake-parts": "flake-parts_14",
+        "flake-parts": "flake-parts_15",
         "nix-test-runner": "nix-test-runner_8",
         "nixpkgs": "nixpkgs_21",
         "pre-commit-hooks": "pre-commit-hooks_8"
@@ -756,7 +756,7 @@
         ],
         "devshell": "devshell",
         "flake-compat": "flake-compat",
-        "flake-parts": "flake-parts",
+        "flake-parts": "flake-parts_2",
         "nix-test-runner": "nix-test-runner",
         "nixpkgs": "nixpkgs_3",
         "pre-commit-hooks": "pre-commit-hooks"
@@ -790,7 +790,7 @@
         ],
         "devshell": "devshell_4",
         "flake-compat": "flake-compat_6",
-        "flake-parts": "flake-parts_6",
+        "flake-parts": "flake-parts_7",
         "nix-test-runner": "nix-test-runner_4",
         "nixpkgs": "nixpkgs_11",
         "pre-commit-hooks": "pre-commit-hooks_4"
@@ -821,7 +821,7 @@
         ],
         "devshell": "devshell_6",
         "flake-compat": "flake-compat_10",
-        "flake-parts": "flake-parts_10",
+        "flake-parts": "flake-parts_11",
         "nix-test-runner": "nix-test-runner_6",
         "nixpkgs": "nixpkgs_17",
         "pre-commit-hooks": "pre-commit-hooks_6"
@@ -854,7 +854,7 @@
         ],
         "devshell": "devshell_9",
         "flake-compat": "flake-compat_15",
-        "flake-parts": "flake-parts_15",
+        "flake-parts": "flake-parts_16",
         "nix-test-runner": "nix-test-runner_9",
         "nixpkgs": "nixpkgs_24",
         "pre-commit-hooks": "pre-commit-hooks_9"
@@ -879,7 +879,7 @@
         "cachix": "cachix",
         "crate2nix": "crate2nix_2",
         "flake-compat": "flake-compat_3",
-        "flake-parts": "flake-parts_3",
+        "flake-parts": "flake-parts_4",
         "ghostty": "ghostty",
         "git-hooks": "git-hooks_3",
         "nix": "nix",
@@ -911,7 +911,7 @@
         "cachix": "cachix_5",
         "crate2nix": "crate2nix_5",
         "flake-compat": "flake-compat_8",
-        "flake-parts": "flake-parts_8",
+        "flake-parts": "flake-parts_9",
         "ghostty": "ghostty_2",
         "git-hooks": "git-hooks_7",
         "nix": "nix_2",
@@ -945,7 +945,7 @@
         "cachix": "cachix_8",
         "crate2nix": "crate2nix_7",
         "flake-compat": "flake-compat_12",
-        "flake-parts": "flake-parts_12",
+        "flake-parts": "flake-parts_13",
         "ghostty": "ghostty_3",
         "git-hooks": "git-hooks_10",
         "nix": "nix_3",
@@ -976,7 +976,7 @@
         "cachix": "cachix_12",
         "crate2nix": "crate2nix_10",
         "flake-compat": "flake-compat_17",
-        "flake-parts": "flake-parts_17",
+        "flake-parts": "flake-parts_18",
         "ghostty": "ghostty_4",
         "git-hooks": "git-hooks_14",
         "nix": "nix_4",
@@ -1615,21 +1615,14 @@
     },
     "flake-parts": {
       "inputs": {
-        "nixpkgs-lib": [
-          "forge-gen",
-          "substrate",
-          "devenv",
-          "crate2nix",
-          "crate2nix_stable",
-          "nixpkgs"
-        ]
+        "nixpkgs-lib": "nixpkgs-lib"
       },
       "locked": {
-        "lastModified": 1768135262,
-        "narHash": "sha256-PVvu7OqHBGWN16zSi6tEmPwwHQ4rLPU9Plvs8/1TUBY=",
+        "lastModified": 1796169493,
+        "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
         "owner": "hercules-ci",
         "repo": "flake-parts",
-        "rev": "80daad04eddbbf5a4d883996a73f3f542fa437ac",
+        "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
         "type": "github"
       },
       "original": {
@@ -1641,19 +1634,19 @@
     "flake-parts_10": {
       "inputs": {
         "nixpkgs-lib": [
+          "forge-gen",
           "substrate",
-          "devenv",
-          "crate2nix",
-          "crate2nix_stable",
+          "tatara-lisp",
+          "substrate",
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1768135262,
-        "narHash": "sha256-PVvu7OqHBGWN16zSi6tEmPwwHQ4rLPU9Plvs8/1TUBY=",
+        "lastModified": 1778716662,
+        "narHash": "sha256-m1Yf0wZ8j1OHjTc2UwHwyQRSnNeSgLJOd7q5Y45hzi4=",
         "owner": "hercules-ci",
         "repo": "flake-parts",
-        "rev": "80daad04eddbbf5a4d883996a73f3f542fa437ac",
+        "rev": "f7c1a2d347e4c52d5fb8d10cb4d94b5884e546fb",
         "type": "github"
       },
       "original": {
@@ -1668,6 +1661,7 @@
           "substrate",
           "devenv",
           "crate2nix",
+          "crate2nix_stable",
           "nixpkgs"
         ]
       },
@@ -1690,6 +1684,29 @@
         "nixpkgs-lib": [
           "substrate",
           "devenv",
+          "crate2nix",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1768135262,
+        "narHash": "sha256-PVvu7OqHBGWN16zSi6tEmPwwHQ4rLPU9Plvs8/1TUBY=",
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "rev": "80daad04eddbbf5a4d883996a73f3f542fa437ac",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "type": "github"
+      }
+    },
+    "flake-parts_13": {
+      "inputs": {
+        "nixpkgs-lib": [
+          "substrate",
+          "devenv",
           "nixpkgs"
         ]
       },
@@ -1707,7 +1724,7 @@
         "type": "github"
       }
     },
-    "flake-parts_13": {
+    "flake-parts_14": {
       "inputs": {
         "nixpkgs-lib": [
           "substrate",
@@ -1728,38 +1745,12 @@
         "type": "github"
       }
     },
-    "flake-parts_14": {
-      "inputs": {
-        "nixpkgs-lib": [
-          "substrate",
-          "tatara-lisp",
-          "crate2nix",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1768135262,
-        "narHash": "sha256-PVvu7OqHBGWN16zSi6tEmPwwHQ4rLPU9Plvs8/1TUBY=",
-        "owner": "hercules-ci",
-        "repo": "flake-parts",
-        "rev": "80daad04eddbbf5a4d883996a73f3f542fa437ac",
-        "type": "github"
-      },
-      "original": {
-        "owner": "hercules-ci",
-        "repo": "flake-parts",
-        "type": "github"
-      }
-    },
     "flake-parts_15": {
       "inputs": {
         "nixpkgs-lib": [
           "substrate",
           "tatara-lisp",
-          "substrate",
-          "devenv",
           "crate2nix",
-          "crate2nix_stable",
           "nixpkgs"
         ]
       },
@@ -1785,6 +1776,7 @@
           "substrate",
           "devenv",
           "crate2nix",
+          "crate2nix_stable",
           "nixpkgs"
         ]
       },
@@ -1809,6 +1801,31 @@
           "tatara-lisp",
           "substrate",
           "devenv",
+          "crate2nix",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1768135262,
+        "narHash": "sha256-PVvu7OqHBGWN16zSi6tEmPwwHQ4rLPU9Plvs8/1TUBY=",
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "rev": "80daad04eddbbf5a4d883996a73f3f542fa437ac",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "type": "github"
+      }
+    },
+    "flake-parts_18": {
+      "inputs": {
+        "nixpkgs-lib": [
+          "substrate",
+          "tatara-lisp",
+          "substrate",
+          "devenv",
           "nixpkgs"
         ]
       },
@@ -1826,7 +1843,7 @@
         "type": "github"
       }
     },
-    "flake-parts_18": {
+    "flake-parts_19": {
       "inputs": {
         "nixpkgs-lib": [
           "substrate",
@@ -1856,6 +1873,7 @@
           "substrate",
           "devenv",
           "crate2nix",
+          "crate2nix_stable",
           "nixpkgs"
         ]
       },
@@ -1879,6 +1897,30 @@
           "forge-gen",
           "substrate",
           "devenv",
+          "crate2nix",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1768135262,
+        "narHash": "sha256-PVvu7OqHBGWN16zSi6tEmPwwHQ4rLPU9Plvs8/1TUBY=",
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "rev": "80daad04eddbbf5a4d883996a73f3f542fa437ac",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "type": "github"
+      }
+    },
+    "flake-parts_4": {
+      "inputs": {
+        "nixpkgs-lib": [
+          "forge-gen",
+          "substrate",
+          "devenv",
           "nixpkgs"
         ]
       },
@@ -1896,7 +1938,7 @@
         "type": "github"
       }
     },
-    "flake-parts_4": {
+    "flake-parts_5": {
       "inputs": {
         "nixpkgs-lib": [
           "forge-gen",
@@ -1918,40 +1960,13 @@
         "type": "github"
       }
     },
-    "flake-parts_5": {
-      "inputs": {
-        "nixpkgs-lib": [
-          "forge-gen",
-          "substrate",
-          "tatara-lisp",
-          "crate2nix",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1768135262,
-        "narHash": "sha256-PVvu7OqHBGWN16zSi6tEmPwwHQ4rLPU9Plvs8/1TUBY=",
-        "owner": "hercules-ci",
-        "repo": "flake-parts",
-        "rev": "80daad04eddbbf5a4d883996a73f3f542fa437ac",
-        "type": "github"
-      },
-      "original": {
-        "owner": "hercules-ci",
-        "repo": "flake-parts",
-        "type": "github"
-      }
-    },
     "flake-parts_6": {
       "inputs": {
         "nixpkgs-lib": [
           "forge-gen",
           "substrate",
           "tatara-lisp",
-          "substrate",
-          "devenv",
           "crate2nix",
-          "crate2nix_stable",
           "nixpkgs"
         ]
       },
@@ -1978,6 +1993,7 @@
           "substrate",
           "devenv",
           "crate2nix",
+          "crate2nix_stable",
           "nixpkgs"
         ]
       },
@@ -2003,15 +2019,16 @@
           "tatara-lisp",
           "substrate",
           "devenv",
+          "crate2nix",
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1777678872,
-        "narHash": "sha256-EPIFsulyon7Z1vLQq5Fk64GR8L7cQsT+IPhcsukVbgk=",
+        "lastModified": 1768135262,
+        "narHash": "sha256-PVvu7OqHBGWN16zSi6tEmPwwHQ4rLPU9Plvs8/1TUBY=",
         "owner": "hercules-ci",
         "repo": "flake-parts",
-        "rev": "5250617bffd85403b14dbf43c3870e7f255d2c16",
+        "rev": "80daad04eddbbf5a4d883996a73f3f542fa437ac",
         "type": "github"
       },
       "original": {
@@ -2027,15 +2044,16 @@
           "substrate",
           "tatara-lisp",
           "substrate",
+          "devenv",
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1778716662,
-        "narHash": "sha256-m1Yf0wZ8j1OHjTc2UwHwyQRSnNeSgLJOd7q5Y45hzi4=",
+        "lastModified": 1777678872,
+        "narHash": "sha256-EPIFsulyon7Z1vLQq5Fk64GR8L7cQsT+IPhcsukVbgk=",
         "owner": "hercules-ci",
         "repo": "flake-parts",
-        "rev": "f7c1a2d347e4c52d5fb8d10cb4d94b5884e546fb",
+        "rev": "5250617bffd85403b14dbf43c3870e7f255d2c16",
         "type": "github"
       },
       "original": {
@@ -4048,6 +4066,21 @@
         "type": "github"
       }
     },
+    "nixpkgs-lib": {
+      "locked": {
+        "lastModified": 1795928076,
+        "narHash": "sha256-2/n+aJ69nHqhMh3//zNOzohEu5bI29vtIhtXQ6Cns3M=",
+        "owner": "nix-community",
+        "repo": "nixpkgs.lib",
+        "rev": "052e13f3a0d2defdd6ac5024c21fc127d1da09ee",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "nixpkgs.lib",
+        "type": "github"
+      }
+    },
     "nixpkgs_10": {
       "locked": {
         "lastModified": 1765186076,
@@ -4760,6 +4793,7 @@
     },
     "root": {
       "inputs": {
+        "flake-parts": "flake-parts",
         "forge-gen": "forge-gen",
         "nixpkgs": "nixpkgs_14",
         "substrate": "substrate_3"
@@ -4973,7 +5007,7 @@
         "crate2nix": "crate2nix",
         "devenv": "devenv",
         "fenix": "fenix",
-        "flake-parts": "flake-parts_4",
+        "flake-parts": "flake-parts_5",
         "flake-utils": "flake-utils",
         "home-manager": "home-manager_2",
         "nix-darwin": "nix-darwin",
@@ -5000,7 +5034,7 @@
         "crate2nix": "crate2nix_4",
         "devenv": "devenv_2",
         "fenix": "fenix_2",
-        "flake-parts": "flake-parts_9",
+        "flake-parts": "flake-parts_10",
         "flake-utils": "flake-utils_3",
         "nixpkgs": [
           "forge-gen",
@@ -5028,7 +5062,7 @@
         "crate2nix": "crate2nix_6",
         "devenv": "devenv_3",
         "fenix": "fenix_3",
-        "flake-parts": "flake-parts_13",
+        "flake-parts": "flake-parts_14",
         "flake-utils": "flake-utils_4",
         "home-manager": "home-manager_5",
         "nix-darwin": "nix-darwin_2",
@@ -5057,7 +5091,7 @@
         "crate2nix": "crate2nix_9",
         "devenv": "devenv_4",
         "fenix": "fenix_4",
-        "flake-parts": "flake-parts_18",
+        "flake-parts": "flake-parts_19",
         "flake-utils": "flake-utils_6",
         "nixpkgs": [
           "substrate",
